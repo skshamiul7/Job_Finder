@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+mail_config.json
+secret.key
+jobs.db
+jobs.db-*
+jobs.db.pre-integrity-*.bak
+*.sqlite
+*.sqlite3
+*.bak
+__pycache__/
+*.py[cod]
+uploads/avatars/*
+!uploads/avatars/.gitkeep

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Job Finder - Log in{% endblock %}
+{% block header %}{% endblock %}
+{% block content %}
+<main class="auth" data-mode="{{ mode }}">
+  <section class="pitch">
+    <div class="pitch-top">
+      <a class="mark" href="/login">Job Finder</a>
+      {% include "_theme_btn.html" %}
+    </div>
+    <div>
+      <h1>Stop checking job sites one by one.</h1>
+      <p>Add your CV and a few job titles. Job Finder searches the sites for you and puts the best matches first. It also remembers what you applied to, so you never apply twice.</p>
+    </div>
+    <p class="sites-line">Searches BDJobs, LinkedIn, MyJobs, Skill.Jobs, NextJobz and eJobs, and any other site you add.</p>
+  </section>
+
+  <section class="panel">
+    <div class="auth-box">
+      <div class="tabs" id="authTabs">
+        <button type="button" data-m="login">Log in</button>
+        <button type="button" data-m="signup">Create account</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <h2>Welcome back</h2>
+        <p class="sub">Pick up where you left off.</p>
+        <div class="alert ok" id="loginOk"></div>
+        <div class="alert err" id="loginErr"></div>
+        <div class="field"><label for="lEmail">Email</label>
+          <input type="email" id="lEmail" autocomplete="email" required></div>
+        <div class="field">
+          <div class="label-row"><label for="lPass">Password</label><a class="small" data-m="forgot" href="/forgot">Forgot password?</a></div>
+          <div class="pw"><input type="password" id="lPass" autocomplete="current-password" required>
+            <button type="button" class="showpw">Show</button></div></div>
+        <button class="btn primary wide" type="submit" id="loginBtn">Log in</button>
+        <p class="switch">No account yet? <a data-m="signup" href="/signup">Create one</a></p>
+      </form>
+
+      <form id="signupForm" novalidate hidden>
+        <h2>Create your account</h2>
+        <p class="sub">You will log in on the next screen.</p>
+        <div class="alert err" id="signupErr"></div>
+        <div class="field"><label for="sName">Full name</label>
+          <input type="text" id="sName" autocomplete="name" required></div>
+        <div class="field"><label for="sEmail">Email</label>
+          <input type="email" id="sEmail" autocomplete="email" required></div>
+        <div class="field"><label for="sPass">Password</label>
+          <div class="pw"><input type="password" id="sPass" autocomplete="new-password" aria-describedby="pwHint" required>
+            <button type="button" class="showpw">Show</button></div>
+          <p class="note" id="pwHint">At least 8 characters.</p></div>
+        <div class="field"><label for="sPass2">Confirm password</label>
+          <div class="pw"><input type="password" id="sPass2" autocomplete="new-password" required>
+            <button type="button" class="showpw">Show</button></div></div>
+        <button class="btn primary wide" type="submit" id="signupBtn">Create account</button>
+        <p class="switch">Already have an account? <a data-m="login" href="/login">Log in</a></p>
+      </form>
+
+      <div id="forgotView" hidden>
+        <form id="forgotForm" novalidate>
+          <h2>Reset your password</h2>
+          <p class="sub">Enter the email you signed up with. We will send you a 6-digit code.</p>
+          <div class="alert err" id="forgotErr"></div>
+          <div class="field"><label for="fEmail">Email</label>
+            <input type="email" id="fEmail" autocomplete="email" required></div>
+          <button class="btn primary wide" type="submit" id="forgotBtn">Send code</button>
+          <p class="switch"><a data-m="login" href="/login">Back to log in</a></p>
+        </form>
+
+        <form id="resetForm" novalidate hidden>
+          <h2>Enter your code</h2>
+          <p class="sub" id="resetSub"></p>
+          <div class="alert info" id="resetNote"></div>
+          <div class="alert err" id="resetErr"></div>
+          <div class="field"><label for="rCode">6-digit code</label>
+            <input type="text" id="rCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required></div>
+          <div class="field"><label for="rPass">New password</label>
+            <div class="pw"><input type="password" id="rPass" autocomplete="new-password" required>
+              <button type="button" class="showpw">Show</button></div>
+            <p class="note">At least 8 characters.</p></div>
+          <div class="field"><label for="rPass2">Confirm new password</label>
+            <div class="pw"><input type="password" id="rPass2" autocomplete="new-password" required>
+              <button type="button" class="showpw">Show</button></div></div>
+          <button class="btn primary wide" type="submit" id="resetBtn">Change password</button>
+          <p class="switch two-links"><button type="button" class="linkbtn" id="resend">Send a new code</button>
+            <button type="button" class="linkbtn" id="otherEmail">Use a different email</button></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}?v=2.6"></script>{% endblock %}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"{% if theme %} data-theme="{{ theme }}"{% endif %}{% if me %} data-auth="1"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Job Finder{% endblock %}</title>
+<script>
+/* apply a saved light/dark choice before the page paints, so it does not flash */
+(function(){var d=document.documentElement;if(!d.dataset.theme&&!d.dataset.auth){try{var t=localStorage.getItem("jf-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Literata:opsz,wght@7..72,400..700&family=Source+Sans+3:wght@400..700&display=swap">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=2.6">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+</svg>
+{% block header %}
+<header><div class="top">
+  <a class="mark" href="/">Job Finder</a>
+  <nav class="nav">
+    <a href="/" class="{{ 'on' if active == 'jobs' }}">Jobs</a>
+    <a href="/profile" class="{{ 'on' if active == 'profile' }}">Profile</a>
+  </nav>
+  <span class="brk"></span>
+  <div class="grow"></div>
+  {% include "_theme_btn.html" %}
+  {% if me %}
+  <div class="user">
+    <button class="avatar" id="avatarBtn" aria-label="Account menu">{% if me.avatar %}<img src="{{ me.avatar }}" alt="">{% else %}{{ me.initial }}{% endif %}</button>
+    <div class="menu" id="menu">
+      <div class="who"><b>{{ me.name }}</b><span>{{ me.email }}</span></div>
+      <a href="/profile">Your profile</a>
+      <button class="out" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+  {% endif %}
+</div></header>
+{% endblock %}
+{% block content %}{% endblock %}
+<div id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/common.js') }}?v=2.6"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

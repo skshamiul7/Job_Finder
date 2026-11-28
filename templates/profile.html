@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Job Finder - Your profile{% endblock %}
+{% block content %}
+<main class="page">
+  <aside class="ident">
+    <div class="photo" id="bigAv">{% if me.avatar %}<img src="{{ me.avatar }}" alt="Profile picture">{% else %}{{ me.initial }}{% endif %}</div>
+    <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp" hidden>
+    <div class="photo-acts">
+      <button class="linkbtn key" type="button" id="avatarBtn2">Change photo</button>
+      <button class="linkbtn" type="button" id="avatarDel" {% if not me.avatar %}hidden{% endif %}>Remove</button>
+    </div>
+    <div class="alert" id="avMsg" style="margin:8px 0 0"></div>
+    <h1 id="pName">{{ me.name }}</h1>
+    <div class="hl" id="pHead"></div>
+    <dl class="facts">
+      <div><dt>Email</dt><dd id="pEmail">{{ me.email }}</dd></div>
+      <div><dt>Member since</dt><dd id="pSince">-</dd></div>
+      <div><dt>Applications</dt><dd><span id="cApplied">0</span> applied, <span id="cSaved">0</span> saved, <span id="cNew">0</span> new</dd></div>
+      <div><dt>CV</dt><dd id="pCv">-</dd></div>
+    </dl>
+  </aside>
+
+  <div>
+    <form class="psec" id="profForm" novalidate>
+      <h2>About you</h2>
+      <p class="sub">Saved to your account. Only you can see it.</p>
+      <div class="alert" id="profMsg"></div>
+      <div class="grid2">
+        <div class="field"><label for="full_name">Full name</label><input type="text" id="full_name" maxlength="80"></div>
+        <div class="field"><label for="phone">Phone</label><input type="text" id="phone" maxlength="40" placeholder="+8801XXXXXXXXX"></div>
+        <div class="field"><label for="location">Where you live</label><input type="text" id="location" maxlength="80" placeholder="Dhaka"></div>
+        <div class="field"><label for="experience">Experience</label>
+          <select id="experience">
+            <option value="">Choose one</option><option>Fresher</option><option>0-1 years</option>
+            <option>1-3 years</option><option>3-5 years</option><option>5-10 years</option><option>10+ years</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="headline">The job you want</label>
+        <input type="text" id="headline" maxlength="120" placeholder="Junior software developer"></div>
+      <div class="field"><label for="summary">A few lines about you</label>
+        <textarea id="summary" maxlength="1200"></textarea></div>
+      <div class="field"><label for="education">Education</label>
+        <input type="text" id="education" maxlength="300" placeholder="B.Sc. in CSE, Bangladesh University"></div>
+      <h2 style="margin-top:30px">Links</h2>
+      <p class="sub">Handy to have when an application asks for them.</p>
+      <div class="grid2">
+        <div class="field"><label for="linkedin">LinkedIn</label><input type="text" id="linkedin" maxlength="200"></div>
+        <div class="field"><label for="github">GitHub</label><input type="text" id="github" maxlength="200"></div>
+      </div>
+      <div class="field"><label for="website">Portfolio or website</label><input type="text" id="website" maxlength="200"></div>
+      <button class="btn primary" type="submit" id="profBtn">Save changes</button>
+    </form>
+
+    <form class="psec" id="pwForm" novalidate>
+      <h2>Password</h2>
+      <p class="sub">Use at least 8 characters.</p>
+      <div class="alert" id="pwMsg"></div>
+      <div class="field" style="max-width:380px"><label for="curPw">Current password</label><input type="password" id="curPw" autocomplete="current-password"></div>
+      <div class="grid2">
+        <div class="field"><label for="newPw">New password</label><input type="password" id="newPw" autocomplete="new-password"></div>
+        <div class="field"><label for="newPw2">Confirm new password</label><input type="password" id="newPw2" autocomplete="new-password"></div>
+      </div>
+      <button class="btn" type="submit" id="pwBtn">Change password</button>
+    </form>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/profile.js') }}?v=2.6"></script>{% endblock %}

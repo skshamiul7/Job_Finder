@@ -1,0 +1,7 @@
+{
+  "host": "smtp.gmail.com",
+  "port": 587,
+  "user": "your.address@gmail.com",
+  "password": "xxxx xxxx xxxx xxxx",
+  "from": "Job Finder <your.address@gmail.com>"
+}

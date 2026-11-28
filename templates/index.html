@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Job Finder - Jobs{% endblock %}
+{% block content %}
+<main class="shell">
+
+  <form class="finder" id="searchForm" novalidate>
+    <div class="finder-row">
+      <div class="seg">
+        <label for="titleIn">Job title</label>
+        <div class="entry">
+          <div class="tagbox" id="titleBox">
+            <span class="tags" id="titleTags"></span>
+            <input type="text" id="titleIn" role="combobox" aria-expanded="false" aria-controls="titleList" aria-autocomplete="list"
+                   autocomplete="off" autocapitalize="words" enterkeyhint="search" placeholder="Any job title, for example Merchandiser">
+            <button class="addbtn" type="button" id="titleAdd" aria-label="Add this job title">Add</button>
+          </div>
+          <ul class="suggest" id="titleList" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div class="seg">
+        <label for="loc">Location</label>
+        <div class="locbox">
+          <svg class="ic"><use href="#i-pin"/></svg>
+          <input type="text" id="loc" list="places" autocomplete="address-level2" enterkeyhint="search" placeholder="Dhaka">
+        </div>
+        <datalist id="places">
+          <option value="Dhaka"><option value="Chattogram"><option value="Sylhet"><option value="Khulna"><option value="Rajshahi">
+          <option value="Barishal"><option value="Rangpur"><option value="Mymensingh"><option value="Gazipur"><option value="Narayanganj">
+          <option value="Cumilla"><option value="Savar"><option value="Bogura"><option value="Remote">
+        </datalist>
+      </div>
+      <button class="btn primary go" type="submit" id="searchBtn">Search Jobs</button>
+    </div>
+
+    <div class="finder-sub">
+      <button class="chipbtn" type="button" id="skillsToggle" aria-expanded="false" aria-controls="skillsPanel">
+        Skills <b id="skillCount">0</b><svg class="ic"><use href="#i-chev"/></svg></button>
+      <button class="chipbtn" type="button" id="sitesToggle" aria-expanded="false" aria-controls="sitesPanel">
+        Sites <b id="siteCount"></b><svg class="ic"><use href="#i-chev"/></svg></button>
+      <span class="finder-msg" id="searchMsg" role="alert" hidden></span>
+    </div>
+
+    <div class="panel" id="skillsPanel" hidden>
+      <label for="skillIn" class="panel-l">Skills</label>
+      <div class="entry">
+        <div class="tagbox" id="skillBox">
+          <span class="tags" id="skillTags"></span>
+          <input type="text" id="skillIn" role="combobox" aria-expanded="false" aria-controls="skillList" aria-autocomplete="list"
+                 autocomplete="off" enterkeyhint="search" placeholder="For example: Excel">
+          <button class="addbtn" type="button" id="skillAdd" aria-label="Add this skill">Add</button>
+        </div>
+        <ul class="suggest" id="skillList" role="listbox" hidden></ul>
+      </div>
+      <p class="hint">Filled from your CV if you upload one. You can change them</p>
+    </div>
+
+    <div class="panel" id="sitesPanel" hidden>
+      <div id="sources" class="sites-grid"></div>
+      <div class="panel-foot">
+        <div class="pages">
+          <label for="pages">Pages per site</label>
+          <input type="number" id="pages" min="1" max="5" inputmode="numeric">
+        </div>
+        <details class="add">
+          <summary>Add another site</summary>
+          <div class="add-grid">
+            <div><label class="f" for="nsName">Name</label><input type="text" id="nsName" placeholder="Chakri.com"></div>
+            <div><label class="f" for="nsUrl">Address, with {keyword} and {location} where they go</label>
+              <input type="url" id="nsUrl" placeholder="https://example.com/jobs?q={keyword}"></div>
+            <div><label class="f" for="nsPat">Job link pattern (optional)</label><input type="text" id="nsPat" placeholder="/job-details/"></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="nsRender"> Jobs appear only after JavaScript runs (needs Playwright)</label>
+          <label class="chk"><input type="checkbox" id="nsFilter" checked> Keep only jobs that match what I search</label>
+          <button class="btn sm" id="nsAdd" type="button">Add site</button>
+        </details>
+      </div>
+    </div>
+  </form>
+
+  <section class="recs" id="recs" aria-labelledby="recsT">
+    <div class="recs-h">
+      <h2 id="recsT">Recommended Job Titles Based on Your CV</h2>
+      <div class="recs-tools">
+        <button class="linkbtn key" type="button" id="recAll" hidden>Add all</button>
+        <button class="linkbtn" type="button" id="recToggle" aria-expanded="false" aria-controls="recBody" hidden>
+          <span id="recToggleT">Show reasons</span><svg class="ic"><use href="#i-chev"/></svg></button>
+      </div>
+    </div>
+    <div class="strip" id="recStrip"></div>
+    <p class="recs-empty" id="recEmpty" hidden>
+      <span>Upload your CV and job titles that fit it show up here. You can also type any job title above</span>
+      <label class="btn sm" for="cvFile"><svg class="ic"><use href="#i-upload"/></svg>Upload CV (PDF)</label>
+    </p>
+    <div class="recs-body" id="recBody" hidden>
+      <div class="cvline"><div id="cvBox"></div><p class="note" id="cvNote"></p></div>
+      <p class="understood" id="recSummary" hidden></p>
+      <div class="legacy" id="legacy" hidden></div>
+      <div class="reclist" id="recList"></div>
+      <div class="recbar" id="recBar" hidden>
+        <button class="linkbtn" type="button" id="recRefresh">Refresh</button>
+        <button class="linkbtn" type="button" id="recRestore" hidden>Bring back removed suggestions</button>
+      </div>
+    </div>
+    <input type="file" id="cvFile" accept=".pdf,application/pdf" hidden>
+  </section>
+
+  <div class="run" id="prog">
+    <div class="run-top"><b id="progT">Searching</b><span id="progS"></span>
+      <button class="linkbtn" id="progX" type="button" hidden>Dismiss</button></div>
+    <div class="track"><i id="progB"></i></div>
+    <ul class="sites" id="progSites"></ul>
+    <details><summary>Details</summary><div class="log" id="progL"></div></details>
+  </div>
+
+  <section class="sheet" id="results" aria-label="Results">
+    <div class="tabs" id="tabs"></div>
+    <div class="filters" id="filters">
+      <input type="text" id="q" placeholder="Filter by title, company or place" aria-label="Filter jobs">
+      <button class="chipbtn only-narrow" type="button" id="moreFilters" aria-expanded="false">Filters<svg class="ic"><use href="#i-chev"/></svg></button>
+      <select class="opt" id="fSrc" aria-label="Site"><option value="">All sites</option></select>
+      <select class="opt" id="fMin" aria-label="Minimum match">
+        <option value="0">Any match</option><option value="35">Match 35 or more</option><option value="60">Match 60 or more</option>
+      </select>
+      <select class="opt" id="fSort" aria-label="Sort"><option value="score">Best match first</option><option value="new">Newest first</option></select>
+    </div>
+    <div id="jobs"></div>
+    <div class="foot"><button class="linkbtn" id="clearBtn" type="button">Clear all new jobs</button></div>
+  </section>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=2.7"></script>{% endblock %}
