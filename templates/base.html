@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Job Finder{% endblock %}</title>
+<link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}?v=2.6">
 <script>
 /* apply a saved light/dark choice before the page paints, so it does not flash */
 (function(){var d=document.documentElement;if(!d.dataset.theme&&!d.dataset.auth){try{var t=localStorage.getItem("jf-theme");if(t==="light"||t==="dark")d.dataset.theme=t}catch(e){}}})();
@@ -11,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Literata:opsz,wght@7..72,400..700&family=Source+Sans+3:wght@400..700&display=swap">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=2.6">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v=2.7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -25,7 +26,7 @@
 </svg>
 {% block header %}
 <header><div class="top">
-  <a class="mark" href="/">Job Finder</a>
+  <a class="mark" href="/"><img src="{{ url_for('static', filename='favicon.svg') }}?v=2.6" alt="" aria-hidden="true">Job Finder</a>
   <nav class="nav">
     <a href="/" class="{{ 'on' if active == 'jobs' }}">Jobs</a>
     <a href="/profile" class="{{ 'on' if active == 'profile' }}">Profile</a>

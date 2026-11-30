@@ -47,7 +47,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;margin:0}
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--rule)}
 .top{max-width:1200px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:16px}
-.mark{font:500 20px/24px var(--serif);color:var(--ink);text-decoration:none}
+.mark{display:flex;align-items:center;gap:8px;font:500 20px/24px var(--serif);color:var(--ink);text-decoration:none}
+.mark img{width:32px;height:32px;flex:none}
 .nav{display:flex;gap:4px;margin-left:16px;align-self:stretch}
 .nav a{display:flex;align-items:center;padding:0 12px;color:var(--ink-2);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s var(--ease)}
 .nav a:hover{color:var(--ink)}
