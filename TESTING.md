@@ -1,4 +1,4 @@
-# Testing checklist, Job Finder 2.6
+# Testing checklist, Job Finder
 
 "Auto" = covered by `tests/test_backend.py` (B) or `tests/test_mobile.py` (M). "Manual" = please try it on your own phone.
 
@@ -26,7 +26,7 @@ dark and light mode.
 Results when this version was built: backend 53/53, mobile and tablet 108/108 (emulated devices), overflow sweep 216 checks across 14 widths (320px to 1920px) with 0 failures.
 Real job sites were not reachable from the build machine, so live scraping is not covered; run one real search after installing.
 
-## Added in 2.6 (layout)
+## Added in 
 - First job row is on the first screen on desktop, laptop and tablet, and within 1.5 screens on the smallest phone (tests/test_mobile.py).
 - Tapping Search Jobs while suggestions are open works on the first tap (the list collapses only after the tap finishes).
 - Manual: open the Jobs page on your phone with a CV and several titles. You should see the search bar, then the strip, then jobs, without long scrolling.
